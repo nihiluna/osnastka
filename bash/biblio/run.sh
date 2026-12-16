@@ -88,19 +88,18 @@ case "$TASK" in
     ;;
 
   keywords)
-    echo "Year=${YEAR:-все}, citations=${MIN_CITATIONS:-0}"
 
     # Фильтрация в 1 строку awk (передаем параметры через -v)
-    filtered_data=$(read_csv_rows | awk -F',' -v y="$YEAR" -v mc="$MIN_CITATIONS" '(y == "" || $3 == y) && (mc == "" || $4 + 0 >= mc + 0) { print }')
+    filtered_data=$(read_csv_rows | awk -F',' -v y="$YEAR" -v mc="$MIN_CITATIONS" '(y == "" || $3 + 0 == y + 0) && (mc == "" || $4 + 0 >= mc + 0) { print }')
 
     if [[ -z "$filtered_data" ]]; then
-      echo "Nothing here"
+      echo "Records: 0"
       exit 0
     fi
 
-    echo ""
-    echo "Records:"
-    echo "$filtered_data" | cut -d',' -f2- | awk '{printf "   %d. %s\n", NR, $0}'
+    record_count=$(echo "$filtered_data" | wc -l | awk '{print $1}')
+    echo "Records: $record_count"
+
     echo ""
     echo "Keywords:"
     echo "$filtered_data" | cut -d',' -f1,6 | sort -u | cut -d',' -f2 | sort | uniq -c | sort -nr | head -n 3 | awk '{printf "   %d. %s %d \n", NR, $2, $1}'
