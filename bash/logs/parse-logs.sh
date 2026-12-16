@@ -73,7 +73,6 @@ if [[ "$LINES" -eq 0 ]]; then
 fi
 
 find "$DIR" -type f -name "*.log" -exec cat {} + 2>/dev/null \
-
     | grep -E '^\[ (INFO|DEBUG|WARNING|ERROR) \][[:space:]]+[0-9]{2}:[0-9]{2}:[0-9]{4}[[:space:]]+[0-9]+([[:space:]]+[A-Za-z_]*)?$' \
     | awk '{print $5 "\t" $0}' \
     | sort -k1,1nr \
