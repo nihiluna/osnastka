@@ -73,13 +73,12 @@ if [[ "$LINES" -eq 0 ]]; then
 fi
 
 find "$DIR" -type f -name "*.log" -exec cat {} + 2>/dev/null \
-    | grep -E '^\[ (INFO|DEBUG|WARNING|ERROR) \][[:space:]]+[0-9]{2}:[0-9]{2}:[0-9]{4}[[:space:]]+[0-9]+([[:space:]]+[A-Za-z_]*)?$' \
-    | awk '{print $5 "\t" $0}' \
-    | sort -k1,1nr \
+    | LC_ALL=C grep -E '^\[ (INFO|DEBUG|WARNING|ERROR) \][[:space:]]+[0-9]{2}:[0-9]{2}:[0-9]{4}[[:space:]]+(0|[1-9][0-9]*)([[:space:]]+[A-Za-z_]*)?$' \
+    | LC_ALL=C awk '{print $5 "\t" $0}' \
+    | LC_ALL=C sort -k1,1nr \
     | cut -f2- \
     | if [[ "$ORDER" == "up" ]]; then
         head -n "$LINES"
     else
         tail -n "$LINES"
     fi || true
-
