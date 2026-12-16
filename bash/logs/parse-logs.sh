@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 LINES=10
 ORDER="up"
 DIR=""
