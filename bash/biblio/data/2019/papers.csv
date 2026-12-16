@@ -1,0 +1,7 @@
+pub_id,author,year,citations,journal,keyword
+1,Smith J.,2019,234,IEEE Neural Networks,neural networks
+1,Smith J.,2019,234,IEEE Neural Networks,deep learning
+1,Brown K.,2019,234,IEEE Neural Networks,neural networks
+1,Brown K.,2019,234,IEEE Neural Networks,deep learning
+2,Johnson A.,2019,187,Nature,machine learning
+2,Johnson A.,2019,187,Nature,computer vision

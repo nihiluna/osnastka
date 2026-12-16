@@ -1,0 +1,7 @@
+pub_id,author,year,citations,journal,keyword
+1,Smith_J.,2019,234,IEEE_Neural_Networks,neural_networks
+1,Smith_J.,2019,234,IEEE_Neural_Networks,deep_learning
+1,Brown_K.,2019,234,IEEE_Neural_Networks,neural_networks
+1,Brown_K.,2019,234,IEEE_Neural_Networks,deep_learning
+2,Ivanov_A.,2019,85,Nature,bioinformatics
+2,Ivanov_A.,2019,85,Nature,genomics

@@ -1,0 +1,8 @@
+pub_id,author,year,citations,journal,keyword
+4,Johnson_A.,2020,310,Nature,machine_learning
+4,Johnson_A.,2020,310,Nature,computer_vision
+4,Smith_J.,2020,310,Nature,machine_learning
+4,Smith_J.,2020,310,Nature,computer_vision
+5,Brown_K.,2020,45,Science,quantum_computing
+5,Sidorov_M.,2020,45,Science,quantum_computing
+5,Sidorov_M.,2020,45,Science,physics
